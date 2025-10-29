@@ -147,8 +147,9 @@ with pkgs;
 
   pkg-config = recurseIntoAttrs (callPackage ../top-level/pkg-config/tests.nix { });
 
-  buildRustCrate = callPackage ../build-support/rust/build-rust-crate/test { };
-  importCargoLock = callPackage ../build-support/rust/test/import-cargo-lock { };
+  buildRustCrate = recurseIntoAttrs (callPackage ../build-support/rust/build-rust-crate/test { });
+  importCargoLock = recurseIntoAttrs (callPackage ../build-support/rust/test/import-cargo-lock { });
+  importNpmLock = recurseIntoAttrs (callPackage ../build-support/node/test/import-npm-lock { });
 
   vim = callPackage ./vim { };
 
